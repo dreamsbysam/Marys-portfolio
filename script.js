@@ -6,7 +6,7 @@ function setTheme(theme) {
   document.documentElement.dataset.theme = isDark ? "dark" : "light";
   themeButton.setAttribute("aria-pressed", String(isDark));
   themeButton.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-  themeButton.querySelector(".toggle-icon").textContent = isDark ? "☀" : "☾";
+  themeButton.querySelector(".toggle-icon").textContent = isDark ? "☀︎" : "☾";
   themeButton.querySelector(".toggle-label").textContent = isDark ? "Light mode" : "Dark mode";
   themeColor.setAttribute("content", isDark ? "#171916" : "#f5f2eb");
   try {
