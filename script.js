@@ -23,3 +23,31 @@ themeButton.addEventListener("click", () => {
   const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   setTheme(nextTheme);
 });
+
+const menuButton = document.querySelector("[data-menu-toggle]");
+const primaryNav = document.querySelector("#primary-navigation");
+
+function closeMobileNav() {
+  primaryNav.classList.remove("is-open");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Open navigation menu");
+}
+
+menuButton.addEventListener("click", () => {
+  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+  menuButton.setAttribute("aria-expanded", String(!isOpen));
+  menuButton.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+  primaryNav.classList.toggle("is-open", !isOpen);
+});
+
+primaryNav.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", closeMobileNav);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMobileNav();
+});
+
+window.matchMedia("(min-width: 651px)").addEventListener("change", (event) => {
+  if (event.matches) closeMobileNav();
+});
