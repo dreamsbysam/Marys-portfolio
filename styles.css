@@ -142,12 +142,14 @@ h1 em, h2 em { color: var(--coral); font-weight: 400; font-style: italic; }
   .site-footer { padding-left: 5vw; padding-right: 5vw; }
 }
 @media (max-width: 650px) {
-  .site-header { height: 69px; padding: 0 6vw; }
+  .site-header { min-height: 112px; height: auto; padding: 7px 6vw; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand theme" "nav contact"; align-content: center; column-gap: clamp(18px, 5vw, 30px); row-gap: 1px; }
+  .site-header > .wordmark { grid-area: brand; justify-self: start; }
   .wordmark { font-size: 23px; }
   .brand-logo { width: 96px; height: 60px; }
-  .main-nav { gap: 15px; margin-left: 0; }
+  .main-nav { grid-area: nav; gap: clamp(12px, 4vw, 19px); margin-left: 0; }
   .main-nav a { font-size: 9px; }
-  .header-contact { padding: 9px 11px; font-size: 9px; }
+  .theme-toggle { grid-area: theme; justify-self: end; }
+  .header-contact { grid-area: contact; justify-self: end; padding: 9px 11px; font-size: 9px; }
   .theme-toggle { padding: 8px 9px; gap: 0; }
   .theme-toggle .toggle-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   .hero { min-height: auto; display: flex; flex-direction: column; align-items: stretch; padding: 47px 8vw 69px; gap: 37px; }
