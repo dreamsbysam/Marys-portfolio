@@ -6,7 +6,17 @@
   <meta name="theme-color" content="#f5f2eb">
   <meta name="description" content="Chiamaka is a content creator, social media manager, and video editor making thoughtful content people want to watch.">
   <title>Chiamaka — Content that connects</title>
-  <script>try { if (localStorage.getItem('chiamaka-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+  <script>
+    const prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    try {
+      const savedThemeChoice = localStorage.getItem('chiamaka-theme-choice');
+      if (savedThemeChoice === 'dark' || (savedThemeChoice !== 'light' && prefersDarkMode)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      if (prefersDarkMode) document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
